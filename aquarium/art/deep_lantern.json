@@ -1,4 +1,4 @@
 {"format":"bongo-animation","version":1,"name":"deep_lantern","width":5,"height":3,"background":"#000000","loop":"loop","palette":["#2c3852","#330033","#4d004d","#6476a0","#a0b2da","#cc00cc","#ebf0ff","#ff00ff"],"layers":[{"name":"Fish","on":true,"opacity":1,"mode":"normal","shared":false},{"name":"Glow","on":true,"opacity":1,"mode":"light","shared":false}],"frames":[
-{"ms":350,"cels":["2*. 2*4 . 0 3*3 6 . 5 2*7 .","8*. 2 6*."]},
-{"ms":350,"cels":["0 . 2*4 2*. 3*3 6 0 5 2*7 .","8*. 1 6*."]}
+{"ms":350,"cels":["2*. 2*4 . 0 3*3 6 . 3*0 .","8*. 2 2*. 5 2*7 ."]},
+{"ms":350,"cels":["0 . 2*4 2*. 3*3 6 4*0 .","8*. 1 2*. 5 2*7 ."]}
 ]}
