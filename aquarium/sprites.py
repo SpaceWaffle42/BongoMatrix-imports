@@ -22,16 +22,18 @@ class Sprite:
         self.width, self.height = frames[0].size
         self.scared = scared
 
-    def draw(self, img, x, y, direction, frame, scared=False):
+    def draw(self, img, x, y, direction, frame, scared=False, shine=1.0):
+        """``shine``: how strongly its light shows (1 as drawn, 2 twice as bright, 0 none: a flare, a lantern gone dark)."""
         if scared and self.scared:              # drawn about the same middle, whatever its size
             other = self.scared
-            return other.draw(img, x + (self.width - other.width) // 2, y + (self.height - other.height) // 2, direction, frame)
+            return other.draw(img, x + (self.width - other.width) // 2, y + (self.height - other.height) // 2, direction, frame,
+                              shine=shine)
         pictures = self.frames[direction]
         picture = pictures[frame % len(pictures)]
         img.paste(picture, (x, y), picture)     # the picture is its own mask: clear LEDs stay clear
-        if self.light:
+        if self.light and shine > 0:
             lights = self.light[direction]
-            art.add(img, lights[frame % len(lights)], (x, y))
+            art.add(img, art.brighter(lights[frame % len(lights)], shine), (x, y))
 
 
 def _sprite(name, glow, scared=None):
