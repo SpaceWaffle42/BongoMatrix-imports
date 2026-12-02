@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.6.0
+- **Effects** for what you do, all over in about 3 seconds and all drawn in the Animator (`art/fx`):
+  - **Tap the glass** now lands somewhere in the middle of the water (it was always the centre). A ring
+    spreads on the glass and the tank shakes by one LED (+1, -1, +1; not on a panel under 24 tall, where a
+    one-LED shake is too much). Fish near it dart, the startle spreads outwards to the rest, fish far off
+    only turn, and a couple of seconds later they peek back. Minnows dart off together; a clownfish near the
+    anemone hides in it for 3 seconds. Sand puffs up and a few bubbles come loose. In the Deep the ring is
+    light, every glowing fish and the sea pen flare, lantern fish go dark for half a second and flare back,
+    jellyfish leave sparkles, and the angler sits tight while its lure flares. (The lantern fish's belly
+    lights moved onto its Glow layer so they can go dark and flare.)
+  - **Add a fish**: it plunges in, slows near its depth and shakes itself off. The Reef gets a splash of
+    foam, spray, ripples and a bubble trail; the Deep a bloom of light from above and a glowing wake.
+  - **Remove a fish**: a tail flick and a quick exit, with a bubble and foam wake, or a fading glowing one.
+  - **Feeding**: flakes touch the surface with a small ripple (Reef) or a twinkle (Deep); a Reef fish that
+    finishes a flake lets out a bubble. Fish nibbling or turning on the seabed kick up a little sand.
+  - Fish **turn to look** at a splash, a puff or a passing moment nearby.
+- **Quiet moments**: every 3 to 6 minutes of the Aquarium being on, a burst of bubbles or a passing manta
+  (Reef), a chimney belch or a drifting glowing chain (Deep). Never within 20 seconds of a button, during the
+  dive or in a preview. New setting **`moments`** (on) switches them off; the README lists what it doesn't.
+- Pressing buttons over and over stays calm: the same button counts at most every 0.25 s, the shake and the
+  flare never add up, two rings at most, and a pool of 48 moving LEDs (24 on a short panel).
+- With `bubbles` off the effects make no bubbles either.
+- Timing (desktop, worst case: tap, add and feed every 0.25 s with 10 fish): about 0.3 ms a frame on the
+  Reef and 0.7 ms on the Deep (0.1 and 0.17 ms left alone). A Pi Zero 2 W is guessed at 10-15 times slower,
+  about 10 ms of the 83 ms a frame has; not yet measured on one.
+
 ## 2.5.0
 - **Both looks are much more detailed**, to match the Animator's Aquarium preset (they were a flat gradient
   with a few dots before). The Reef: bright water with sunbeams that sway and a shimmering surface, sand with

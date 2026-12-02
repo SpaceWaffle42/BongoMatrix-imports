@@ -21,7 +21,7 @@ from bongo.module import Module
 from .tank import Deep, Reef
 
 
-__version__ = "2.5.0"
+__version__ = "2.6.0"
 
 BUTTONS = {"feed": "Feed now", "tap": "Tap the glass", "add": "Add a fish", "remove": "Remove a fish"}
 
@@ -30,7 +30,8 @@ MODULE = Module(
     name="Aquarium",
     description="A tank of fish to leave alone or play with: feed them, tap the glass, add or remove a fish.",
     styles={"reef": Reef, "deep": Deep},
-    defaults={"fish": 5, "bubbles": True},   # (no feeding setting: food drops in by itself at random, tank.py)
+    defaults={"fish": 5, "bubbles": True, "moments": True},   # (no feeding setting: food drops in by itself at random, tank.py)
+    # moments: now and then, on the panel, something happens by itself (a burst of bubbles, a ray passing...: fx.py)
     limits={"fish": (1, 10)},          # a count always gets a limit: 500 fish would stall the panel
     basic=("fish", "bubbles"),
     # buttons came with a later Matrix: on an older one the module still loads, without them

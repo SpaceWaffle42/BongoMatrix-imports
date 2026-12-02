@@ -215,3 +215,18 @@ def add(img, light, xy=(0, 0)):
     x, y = xy
     box = (x, y, x + light.width, y + light.height)
     img.paste(ImageChops.add(img.crop(box), light), box)    # (the part off the edge is dropped)
+
+
+_TABLES = {}
+
+
+def brighter(light, k):
+    """``light`` (RGB, black for none) ``k`` times as strong (k = 1: itself; values stop at full)."""
+    if k == 1:
+        return light
+    k = round(k, 2)
+    if k not in _TABLES:
+        if len(_TABLES) > 300:
+            _TABLES.clear()
+        _TABLES[k] = [min(255, round(v * k)) for v in range(256)] * 3
+    return light.point(_TABLES[k])

@@ -65,6 +65,17 @@ _scenes = {}     # (look, width, height, water, glow, bubbles) -> Scene
 KEEP = 6         # scenes kept: the panel's sizes and colours in use, and a few previews
 
 
+def spots(placed):
+    """Where the pieces that effects come from are: {"rock": [(middle, top)], "coral": ..., "anemone": ...,
+    "vent": ...}, ``top`` being the highest LED drawn (a vent's: its mouth, not its plume)."""
+    out = {}
+    for name, x, y, _ in placed:
+        piece = _clip(name)
+        box = piece.solid[0].getbbox() or (0, 0) + piece.size
+        out.setdefault(name.split("_", 1)[1], []).append((x + (box[0] + box[2]) / 2, y + box[1]))
+    return out
+
+
 def _clip(name):
     if name not in _clips:
         _clips[name] = art.clip(f"scenery/{name}")
@@ -158,6 +169,8 @@ class Scene:
         floor = [(spec["bed"], x, h - bed.size[1], False) for x in range(0, w, bed.size[0])]
         buried = [p for p in back if p[3]]
         back = buried + floor + [p for p in back if not p[3]]   # (the buried pieces under the seabed, the rest on it)
+        self.placed = [p for p in back + front if p[0] != spec["bed"]]   # where each piece went (the effects use it)
+        self.bed_height = bed.size[1]
         bubble = spec["bubble"] + ("_tall" if h > 40 else "")   # (on a tall panel, a column a bubble rises the whole way up)
         columns = []
         if bubbles:                                # columns of bubbles, rising from just above the seabed
