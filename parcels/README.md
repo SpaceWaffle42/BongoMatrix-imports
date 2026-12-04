@@ -121,8 +121,9 @@ The line under the card says how things stand: `3 parcels · 4 of 10 used this m
 What's coming, from whom and where it was left are for the people who can see the panel. Every frame of the Parcels
 screen and its pop-ups is kept off the web: the panel shows it as ever, but the hub's live picture (matrix.local),
 the dashboard's Now page and the screen's preview show a dark stand-in with a small padlock while it plays. (A
-pop-up's words, "Out today: New Boots (DPD), 12:15–13:15", are still said on the Now page by the Matrix itself, to
-paired browsers only.)
+pop-up's fallback words, "Out today: New Boots (DPD), 12:15–13:15", the title and text the Matrix shows when the
+pop-up's own look can't run, are always private too: they never appear on the web (the Now page, the live picture or
+a preview), in the status or in the logs. The dashboard shows a padlock instead.)
 
 ## The pictures
 
