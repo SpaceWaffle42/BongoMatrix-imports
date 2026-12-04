@@ -167,9 +167,10 @@ and anyone who knows (or guesses) the topic name can read it. So:
   small padlock instead.
 - **Who sent you what stays in the room too.** Recent, Latest one and the pop-ups are never in a picture on the web
   either, whatever "On the panel, show" says: the hub's live picture and the Now page show the padlocked stand-in
-  while they play ("Nothing new" is shown as it is). One thing the Matrix itself shows: the Now page says what a
-  pop-up's words are ("A pop-up from Phone notifications: Mum: New message"), to paired browsers only, so keep
-  "Only who it's from" if that matters.
+  while they play ("Nothing new" is shown as it is). A pop-up's fallback words (the title and text the Matrix
+  shows when the pop-up's own look can't run, like "Mum: New message") are private too: they never appear on the
+  web (the Now page, the live picture or a preview), in the status or in the logs. The dashboard shows a padlock
+  instead.
 - **Spam on the panel**: only someone with the topic name can post. If it ever happens, type a new topic into
   Topic name (long and random) and change it on the phone too. Pop-ups are rate-limited
   anyway.

@@ -19,7 +19,8 @@ the dashboard and draws with a finger: "Gone to the shops", a heart, a quick doo
 - The picture is always the panel's own size, dot for dot: 64 × 32, 128 × 32 or 64 × 64 (the phone's canvas
   takes the panel's shape).
 
-It needs no internet and no account: everything stays on the Matrix.
+The module needs no internet and no account, and the wall and its history are kept on the Matrix. (Its page is a
+different matter: it runs in your browser and can reach the internet, see "Importing it".)
 
 ## On the panel
 
@@ -42,12 +43,19 @@ On the Matrix's dashboard: **Settings › Modules › Import**, paste this repo'
 - keep the panel while something is live (someone drawing on the wall's screen);
 - see whether the panel is asleep or paused (so it never cuts in or pops up in the sleep hours or over a pause), and show short messages (the
   cut-in and the sent pop-up, in its own looks);
-- show a page on your dashboard (Drawing wall), for paired phones and computers only, in a box: it can only send
-  small messages to this module.
+- show a page on your dashboard (Drawing wall), for paired phones and computers only. This needs a second tick,
+  **"Let its page run in my browser"**, and the review says in plain words that the page runs in your browser and
+  can reach the internet (see below). Other paired browsers may see your name while you have the page open
+  ("Also here: Mum").
 - see this Matrix's web address (like kitchen.local), so an empty wall can say where to draw. Without it (or
   on a Matrix that doesn't tell modules its name) the wall says MATRIX.LOCAL.
 
-It can't reach any site or your home network. It needs a Matrix with module API 3 that tells modules the size of the
+The module itself can't reach any site or your home network. Its page can reach the internet. It runs in your own
+browser, inside a sandboxed frame: it can't read the dashboard, your cookies or storage, and it can't make requests
+with fetch, XHR or WebSocket. But a page can still reach the internet by navigating its own frame to another address
+(a navigation answered with a 204 even leaves the page open) and by WebRTC, which the browser still allows, so
+anything this module knows could leave that way. For that reason a module with a page may declare no secrets and may
+not ask for `home_address` or `hardware`; this one asks for neither. It needs a Matrix with module API 3 that tells modules the size of the
 panel and its own address; on one before that, the wall learns the size from its own screens and says MATRIX.LOCAL. Then add **Drawing wall** (and its **History**, if you like) to the
 playlist, and open the page from **Open Drawing wall** on its row in **Settings › Modules** (or go to
 `http://<your Matrix>/m/drawing_wall`).
@@ -68,8 +76,9 @@ says how things stand: `2 people drawing now · last sent 10:42 from Sam's phone
 
 ## How the page talks to the module
 
-The page is one file, `page.html` (CSS and JS inside it, nothing from anywhere else), shown by the dashboard in its
-sealed frame. It only ever talks to this module, through the dashboard, within the Matrix's limits:
+The page is one file, `page.html` (CSS and JS inside it, nothing from anywhere else), shown by the dashboard in a
+sandboxed frame in your browser. The channel the Matrix gives it goes only to this module, through the dashboard,
+within the Matrix's limits (the frame itself can still reach the internet, as said above):
 
 - **Page to module** (JSON, at most 2 KB each, 20 a second from one browser): the page sends the dots of the line
   being drawn in batches 10 times a second, each with the line's number, colour and thickness, at most 200 dots a
